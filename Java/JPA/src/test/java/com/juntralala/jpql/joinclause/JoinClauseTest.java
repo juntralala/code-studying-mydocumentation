@@ -1,6 +1,5 @@
-package com.juntralala.jpaql.joinclause;
+package com.juntralala.jpql.joinclause;
 
-import com.juntralala.entity.Student;
 import com.juntralala.entity.User;
 import com.juntralala.util.JpaUtil;
 import jakarta.persistence.EntityManager;

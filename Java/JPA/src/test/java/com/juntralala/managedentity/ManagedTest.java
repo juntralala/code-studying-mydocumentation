@@ -26,6 +26,16 @@ public class ManagedTest {
     }
 
     @Test
+    public void testQueryWithoutActiveTransaction() {
+        EntityManager entityManager = JpaUtil.getEntityManagerFactory().createEntityManager();
+
+        Student student = entityManager.createQuery("SELECT s FROM Student s WHERE name = \"Hanako\"", Student.class).getSingleResult();
+
+        student.setName("Hanako-san"); // <- tidak diupdate, karna tidak ada transaction active dan juga tidak ada dirty checking
+        entityManager.close();
+    }
+
+    @Test
     public void testManagedEntityFind() {
         EntityManager entityManager = JpaUtil.getEntityManagerFactory().createEntityManager();
         EntityTransaction transaction = entityManager.getTransaction();

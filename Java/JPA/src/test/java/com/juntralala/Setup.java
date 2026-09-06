@@ -13,6 +13,10 @@ import java.sql.SQLException;
 
 public class Setup {
 
+    private final String jdbcUrl = "jdbc:mysql://127.0.0.1:3306/jpa";
+    private final String user = "super";
+    private final String password = "super";
+
     @Test
     public void createDB() throws SQLException {
         Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306", "super", "");
@@ -21,7 +25,7 @@ public class Setup {
 
     @Test
     public void createTableCustomers() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("""
                 CREATE TABLE customers(
                     id VARCHAR(100) NOT NULL PRIMARY KEY,
@@ -31,13 +35,13 @@ public class Setup {
 
     @Test
     public void addColumnprimary_email() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("ALTER TABLE customers ADD COLUMN primary_email VARCHAR(150)");
     }
 
     @Test
     public void createCategoriesTable() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("""
                 CREATE TABLE categories (
                     id      INT             NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -48,20 +52,20 @@ public class Setup {
 
     @Test
     public void addColumnTypeToCustomersTable() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("ALTER TABLE customers ADD COLUMN type VARCHAR(50)");
     }
 
     @Test
     public void addColumnDateTimeOnCategoriesTable() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("ALTER TABLE categories ADD COLUMN created_at TIMESTAMP");
         connection.createStatement().execute("ALTER TABLE categories ADD COLUMN updated_at TIMESTAMP");
     }
 
     @Test
     public void createTableMembers() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("""
                 CREATE TABLE members (
                     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -75,7 +79,7 @@ public class Setup {
 
     @Test
     public void createTableHobbies() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("""
                 CREATE TABLE hobbies (
                     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -87,7 +91,7 @@ public class Setup {
 
     @Test
     public void createTableUsersAndCredentials() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("""
                 CREATE TABLE users (
                     id   VARCHAR(100) NOT NULL PRIMARY KEY,
@@ -104,7 +108,7 @@ public class Setup {
 
     @Test
     public void createTableWallet() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("""
                 CREATE TABLE wallet (
                     id      INT          NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -116,7 +120,7 @@ public class Setup {
 
     @Test
     public void createTableProducts() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("""
                 CREATE TABLE products (
                     id       INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -129,7 +133,7 @@ public class Setup {
 
     @Test
     public void createTableBrands() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("""
                 CREATE TABLE brands (
                     id   INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -139,12 +143,34 @@ public class Setup {
 
     @Test
     public void createTableStudents() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://172.20.82.191:3306/jpa", "super", "");
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
         connection.createStatement().execute("""
                 CREATE TABLE students (
                     id   VARCHAR(100) NOT NULL PRIMARY KEY,
                     name VARCHAR(100) NOT NULL,
                     version BIGINT    NOT NULL DEFAULT 0
+                )""");
+    }
+
+    @Test
+    public void createTableAnimals() throws SQLException {
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
+        connection.createStatement().execute("""
+                CREATE TABLE animals (
+                    id      BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT,
+                    name    VARCHAR(100) NOT NULL,
+                    deleted BOOLEAN      NOT NULL DEFAULT FALSE
+                )""");
+    }
+
+    @Test
+    public void createTablePosts() throws SQLException {
+        Connection connection = DriverManager.getConnection(jdbcUrl, user, password);
+        connection.createStatement().execute("""
+                CREATE TABLE posts (
+                    id      BIGINT       NOT NULL PRIMARY KEY AUTO_INCREMENT,
+                    title   VARCHAR(100) NOT NULL,
+                    user_id VARCHAR(100) NOT NULL
                 )""");
     }
 

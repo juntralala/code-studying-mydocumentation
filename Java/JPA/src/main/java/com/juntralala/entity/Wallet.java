@@ -1,14 +1,17 @@
 package com.juntralala.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import static jakarta.persistence.FetchType.LAZY;
 import static jakarta.persistence.GenerationType.IDENTITY;
 
 @Entity
 @Table(name = "wallet")
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Wallet {
     @Id
     @GeneratedValue(strategy = IDENTITY)

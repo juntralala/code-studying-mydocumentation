@@ -15,6 +15,7 @@ public class PessimisticLockingTest {
         EntityTransaction entityTransaction = entityManager.getTransaction();
         entityTransaction.begin();
 
+        // SELECT ... FROM ... FOR UPDATE
         Student student = entityManager.find(Student.class, "S001", LockModeType.PESSIMISTIC_WRITE);
         student.setName("John Doe");
         entityManager.merge(student);
@@ -31,6 +32,7 @@ public class PessimisticLockingTest {
         EntityTransaction entityTransaction = entityManager.getTransaction();
         entityTransaction.begin();
 
+        // SELECT ... FROM ... FOR UPDATE
         Student student = entityManager.find(Student.class, "S001", LockModeType.PESSIMISTIC_WRITE);
         student.setName("John Sena");
         entityManager.merge(student);
@@ -39,4 +41,18 @@ public class PessimisticLockingTest {
         entityManager.close();
     }
 
+    @Test
+    public void testPessimisticLockingForShare() throws InterruptedException {
+        EntityManager entityManager = JpaUtil.getEntityManagerFactory().createEntityManager();
+        EntityTransaction entityTransaction = entityManager.getTransaction();
+        entityTransaction.begin();
+
+        // SELECT ... FROM ... FOR SHARE
+        Student student = entityManager.find(Student.class, "S001", LockModeType.PESSIMISTIC_READ);
+        student.setName("John Doe");
+        entityManager.merge(student);
+
+        entityTransaction.commit();
+        entityManager.close();
+    }
 }

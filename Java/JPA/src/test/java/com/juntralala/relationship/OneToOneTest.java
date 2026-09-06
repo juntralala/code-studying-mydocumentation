@@ -1,6 +1,7 @@
 package com.juntralala.relationship;
 
 import com.juntralala.entity.Credential;
+import com.juntralala.entity.Student;
 import com.juntralala.entity.User;
 import com.juntralala.entity.Wallet;
 import com.juntralala.util.JpaUtil;
@@ -32,6 +33,23 @@ public class OneToOneTest {
         entityManager.close();
     }
 
+
+    @Test
+    void oneToOneInsertExistingUser() { // join primary key ke yg bukan primary key
+        EntityManager entityManager = JpaUtil.getEntityManagerFactory().createEntityManager();
+        EntityTransaction entityTransaction = entityManager.getTransaction();
+        entityTransaction.begin();
+
+        User user = entityManager.find(User.class, "U001");
+        Wallet wallet = new Wallet();
+        wallet.setUser(user);
+        wallet.setBalance(20_000L);
+        entityManager.persist(wallet);
+
+        entityTransaction.commit();
+        entityManager.close();
+    }
+
     @Test
     public void oneToOneFind() {
         EntityManager entityManager = JpaUtil.getEntityManagerFactory().createEntityManager();
@@ -39,6 +57,7 @@ public class OneToOneTest {
         entityTransaction.begin();
 
         User user = entityManager.find(User.class, "U001");
+        Assertions.assertNotNull(user);
         Credential credential = user.getCredential();
         Wallet wallet = user.getWallet();
 
@@ -53,16 +72,17 @@ public class OneToOneTest {
     }
 
     @Test
-    void oneToOneInsert() { // join primary key ke yg bukan primary key
+    void oneToOneDeleteRelation() { // join primary key ke yg bukan primary key
         EntityManager entityManager = JpaUtil.getEntityManagerFactory().createEntityManager();
         EntityTransaction entityTransaction = entityManager.getTransaction();
         entityTransaction.begin();
 
         User user = entityManager.find(User.class, "U001");
-        Wallet wallet = new Wallet();
-        wallet.setUser(user);
-        wallet.setBalance(20_000L);
-        entityManager.persist(wallet);
+        Wallet wallet = user.getWallet();
+
+//        entityManager.remove(wallet);
+        user.setWallet(null); // <- di dihilangkan referensinya kalau tidak akan error saat commit: persistent instance references an unsaved transient instance of 'com.juntralala.entity.Wallet' (save the transient instance before flushing)
+        // kecuali @OneToOne(orphanRemoval = true)
 
         entityTransaction.commit();
         entityManager.close();

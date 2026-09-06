@@ -4,6 +4,7 @@ import com.juntralala.entity.Category;
 import com.juntralala.util.JpaUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Query;
 import org.junit.jupiter.api.Test;
 

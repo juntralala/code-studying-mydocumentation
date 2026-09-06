@@ -1,7 +1,6 @@
-package com.juntralala.jpaql.constructorexpression;
+package com.juntralala.jpql.selectquery;
 
-import com.juntralala.entity.Member;
-import com.juntralala.entity.User;
+import com.juntralala.entity.Student;
 import com.juntralala.util.JpaUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -10,19 +9,19 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-public class SelectSomeFieldTest {
+public class SelectQueryTest {
 
     @Test
-    public void testSomeFields() {
+    public void testSelect() {
         EntityManager entityManager = JpaUtil.getEntityManagerFactory().createEntityManager();
         EntityTransaction entityTransaction = entityManager.getTransaction();
         entityTransaction.begin();
 
-        TypedQuery<Object[]> query = entityManager.createQuery("SELECT m.id, m.name.middleName FROM  Member m", Object[].class);
-        List<Object[]> objects = query.getResultList();
+        TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s", Student.class);
+        List<Student> students = query.getResultList();
 
-        for (Object[] object: objects) {
-            System.out.println(object[0] + ": " +  object[1]);
+        for (Student student: students) {
+            System.out.println(student.getId() + ": " + student.getName());
         }
 
         entityTransaction.commit();

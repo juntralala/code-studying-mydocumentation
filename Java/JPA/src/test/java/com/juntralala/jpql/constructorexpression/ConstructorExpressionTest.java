@@ -1,4 +1,4 @@
-package com.juntralala.jpaql.constructorexpression;
+package com.juntralala.jpql.constructorexpression;
 
 import com.juntralala.entity.SimpleMember;
 import com.juntralala.util.JpaUtil;

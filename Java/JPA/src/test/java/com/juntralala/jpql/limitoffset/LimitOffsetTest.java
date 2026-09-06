@@ -1,4 +1,4 @@
-package com.juntralala.jpaql.namedquery;
+package com.juntralala.jpql.limitoffset;
 
 import com.juntralala.entity.Student;
 import com.juntralala.util.JpaUtil;
@@ -9,16 +9,16 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-public class NamedQueryTest {
-
+public class LimitOffsetTest {
     @Test
-    public void testNamedQuery() {
+    public void testLimitOffset() {
         EntityManager entityManager = JpaUtil.getEntityManagerFactory().createEntityManager();
         EntityTransaction entityTransaction = entityManager.getTransaction();
         entityTransaction.begin();
 
-        TypedQuery<Student> query = entityManager.createNamedQuery("Student.findAllByName", Student.class);
-        query.setParameter("name", "Hanako-Kun");
+        TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s", Student.class);
+        query.setFirstResult(5); // <- offset
+        query.setMaxResults(5); // <- limit
         List<Student> students = query.getResultList();
 
         for (Student student: students) {
@@ -28,5 +28,4 @@ public class NamedQueryTest {
         entityTransaction.commit();
         entityManager.close();
     }
-
 }

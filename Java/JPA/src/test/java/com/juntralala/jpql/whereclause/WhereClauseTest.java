@@ -1,4 +1,4 @@
-package com.juntralala.jpaql.whereclause;
+package com.juntralala.jpql.whereclause;
 
 import com.juntralala.entity.Student;
 import com.juntralala.util.JpaUtil;

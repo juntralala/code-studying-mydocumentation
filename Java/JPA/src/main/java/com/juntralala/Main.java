@@ -7,9 +7,9 @@ public class Main {
                 1. CLOB dan BLOB
                 2. @EmbeddedId (Primary Key 2 kolom)
                 3. Map Collection Property
-                4. OneToMany Relationship
-                5. ManyToMany Relationship
-                6. Eager and Lazy
+                4. OneToMany Relationship - done
+                5. ManyToMany Relationship - done
+                6. Eager and Lazy - done
                 7. IS-A Relationship (Single Table, Join Table and Table Per Class)
                 8. @MappedSuperclass""");
     }

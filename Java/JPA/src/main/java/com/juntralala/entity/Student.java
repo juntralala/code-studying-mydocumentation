@@ -1,11 +1,15 @@
 package com.juntralala.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "students")
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
 @NamedQueries({
         @NamedQuery(name= "Student.findAll", query = "SELECT s FROM Student s"),
         @NamedQuery(name= "Student.findAllByName", query = "SELECT s FROM Student s WHERE name=:name")

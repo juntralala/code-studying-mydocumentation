@@ -2,13 +2,9 @@ package com.juntralala.locking;
 
 import com.juntralala.entity.Student;
 import com.juntralala.util.JpaUtil;
-import jakarta.persistence.Entity;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
 import org.junit.jupiter.api.Test;
-
-import java.util.UUID;
 
 public class OptimisticLockingTest {
 

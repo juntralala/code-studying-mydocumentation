@@ -1,12 +1,9 @@
 package com.juntralala.nonquery;
 
-import com.juntralala.entity.User;
-import com.juntralala.entity.Wallet;
 import com.juntralala.util.JpaUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Query;
-import jakarta.persistence.TypedQuery;
 import org.junit.jupiter.api.Test;
 
 public class NonQueryTest {

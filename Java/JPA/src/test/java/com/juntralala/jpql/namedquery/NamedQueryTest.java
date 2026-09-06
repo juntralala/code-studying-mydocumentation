@@ -1,4 +1,4 @@
-package com.juntralala.jpaql.selectquery;
+package com.juntralala.jpql.namedquery;
 
 import com.juntralala.entity.Student;
 import com.juntralala.util.JpaUtil;
@@ -9,15 +9,16 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-public class SelectQueryTest {
+public class NamedQueryTest {
 
     @Test
-    public void testSelect() {
+    public void testNamedQuery() {
         EntityManager entityManager = JpaUtil.getEntityManagerFactory().createEntityManager();
         EntityTransaction entityTransaction = entityManager.getTransaction();
         entityTransaction.begin();
 
-        TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s", Student.class);
+        TypedQuery<Student> query = entityManager.createNamedQuery("Student.findAllByName", Student.class);
+        query.setParameter("name", "Hanako-Kun");
         List<Student> students = query.getResultList();
 
         for (Student student: students) {

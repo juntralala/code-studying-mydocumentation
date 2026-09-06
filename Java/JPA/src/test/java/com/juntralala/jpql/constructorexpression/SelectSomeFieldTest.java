@@ -1,6 +1,5 @@
-package com.juntralala.jpaql.orderby;
+package com.juntralala.jpql.constructorexpression;
 
-import com.juntralala.entity.Student;
 import com.juntralala.util.JpaUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -9,19 +8,19 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-public class OrderByTest {
+public class SelectSomeFieldTest {
 
     @Test
-    public void testOrderBy() {
+    public void testSomeFields() {
         EntityManager entityManager = JpaUtil.getEntityManagerFactory().createEntityManager();
         EntityTransaction entityTransaction = entityManager.getTransaction();
         entityTransaction.begin();
 
-        TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s ORDER BY s.name", Student.class);
-        List<Student> students = query.getResultList();
+        TypedQuery<Object[]> query = entityManager.createQuery("SELECT m.id, m.name.middleName FROM  Member m", Object[].class);
+        List<Object[]> objects = query.getResultList();
 
-        for (Student student: students) {
-            System.out.println(student.getId() + ": " + student.getName());
+        for (Object[] object: objects) {
+            System.out.println(object[0] + ": " +  object[1]);
         }
 
         entityTransaction.commit();

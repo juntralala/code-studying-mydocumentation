@@ -1,4 +1,4 @@
-package com.juntralala.jpaql.aggregatequery;
+package com.juntralala.jpql.aggregatequery;
 
 import com.juntralala.util.JpaUtil;
 import jakarta.persistence.EntityManager;
